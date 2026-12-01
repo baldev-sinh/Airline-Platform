@@ -24,19 +24,19 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <!-- Framework versions: single source of truth -->
-        <spring.boot.version>4.1.2</spring.boot.version>
-        <spring.cloud.version>2025.1.4</spring.cloud.version>
+        <spring.boot.version>4.2.0</spring.boot.version>
+        <spring.cloud.version>2026.0.0</spring.cloud.version>
 
         <!-- Library versions not managed by the Spring BOMs -->
-        <lombok.version>1.18.44</lombok.version>
+        <lombok.version>1.18.48</lombok.version>
         <jjwt.version>0.13.0</jjwt.version>
         <razorpay.version>1.4.10</razorpay.version>
 
         <!-- Plugin versions -->
-        <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
-        <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
-        <maven-enforcer-plugin.version>3.5.0</maven-enforcer-plugin.version>
-        <jacoco-maven-plugin.version>0.8.13</jacoco-maven-plugin.version>
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+        <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+        <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
         <jib-maven-plugin.version>3.5.2</jib-maven-plugin.version>
 
         <!-- Container image settings (override on the CLI: -Dimage.registry=ghcr.io/acme -Dimage.tag=1.2.3) -->
