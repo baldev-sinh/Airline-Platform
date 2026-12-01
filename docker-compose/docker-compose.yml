@@ -18,7 +18,7 @@ x-logging: &logging
   options: { max-size: "10m", max-file: "3" }
 
 x-mysql: &mysql
-  image: mysql:8.4
+  image: mysql:26.10
   restart: unless-stopped
   logging: *logging
   mem_limit: 512m
@@ -123,7 +123,7 @@ services:
   # noeviction: under memory pressure writes fail (caches then fall back to the database) instead of silently
   # dropping revocation entries. Append-only file so revocations survive a restart.
   redis:
-    image: redis:8.2-alpine
+    image: redis:8.12-alpine
     restart: unless-stopped
     logging: *logging
     mem_limit: 320m
@@ -144,7 +144,7 @@ services:
   # Local SMTP server that catches every e-mail notification-service sends: inbox at http://localhost:8025.
   # Not used in production (docker-compose.prod.yml points notification-service at a real SMTP provider).
   mailpit:
-    image: axllent/mailpit:v1.27
+    image: axllent/mailpit:v1.33
     restart: unless-stopped
     logging: *logging
     mem_limit: 128m
@@ -152,7 +152,7 @@ services:
     ports: [ "127.0.0.1:8025:8025", "127.0.0.1:1025:1025" ]
 
   kafka:
-    image: apache/kafka:4.2.0
+    image: apache/kafka:4.3.1
     restart: unless-stopped
     logging: *logging
     mem_limit: 1g
@@ -187,7 +187,7 @@ services:
   # Local debugging only: it has no login, so it is bound to 127.0.0.1 and runs read-only (no producing,
   # deleting or resetting offsets). Set KAFKA_CLUSTERS_0_READONLY to "false" to replay a DLT message by hand.
   kafka-ui:
-    image: ghcr.io/kafbat/kafka-ui:v1.4.2
+    image: ghcr.io/kafbat/kafka-ui:v1.5.1
     restart: unless-stopped
     logging: *logging
     mem_limit: 512m
@@ -206,7 +206,7 @@ services:
   # PROMETHEUS_TARGETS=host (default) scrapes services started by scripts/start-local.ps1 on this machine;
   # PROMETHEUS_TARGETS=compose scrapes the service containers of this project.
   prometheus:
-    image: prom/prometheus:v3.15.1
+    image: prom/prometheus:v3.16.0
     restart: unless-stopped
     logging: *logging
     mem_limit: 512m
@@ -229,7 +229,7 @@ services:
   # Grafana with Prometheus (metrics), Tempo (traces) and Loki (logs) provisioned and linked to each other, and
   # the "Airline services" dashboard: http://localhost:3000, user admin, password GRAFANA_ADMIN_PASSWORD from .env.
   grafana:
-    image: grafana/grafana:13.2.4
+    image: grafana/grafana:13.3.2
     restart: unless-stopped
     logging: *logging
     mem_limit: 512m
@@ -250,7 +250,7 @@ services:
   # OpenTelemetry Collector: receives traces (OTLP, also on 127.0.0.1:4317/4318 for services started on this
   # machine) and tails the services' JSON logs, then sends traces to Tempo and logs to Loki.
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.163.2
+    image: otel/opentelemetry-collector-contrib:0.166.0
     restart: unless-stopped
     logging: *logging
     mem_limit: 256m
@@ -267,7 +267,7 @@ services:
 
   # Grafana Tempo: trace storage and search (3 days), read by Grafana.
   tempo:
-    image: grafana/tempo:2.10.10
+    image: grafana/tempo:3.1.1
     restart: unless-stopped
     logging: *logging
     mem_limit: 512m
@@ -281,7 +281,7 @@ services:
 
   # Tempo runs as user 10001; a fresh volume belongs to root.
   tempo-init:
-    image: busybox:1.37.0
+    image: busybox:1.38.0
     user: "0"
     command: [ "chown", "-R", "10001:10001", "/var/tempo" ]
     volumes:
@@ -289,7 +289,7 @@ services:
 
   # Grafana Loki: log storage and search (3 days), read by Grafana.
   loki:
-    image: grafana/loki:3.7.9
+    image: grafana/loki:3.7.11
     restart: unless-stopped
     logging: *logging
     mem_limit: 512m
